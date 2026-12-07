@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DexWavelet · Wavelet-Domain Action Refinement for Dexterous Embodied Policies</title>
+  <meta name="description" content="DexWavelet refines flow-matching action heads in the wavelet domain to correct arm errors for dexterous manipulation—without extra data or pretraining." />
+  <meta property="og:title" content="DexWavelet" />
+  <meta property="og:description" content="Wavelet-Domain Action Refinement for Dexterous Embodied Policies" />
+  <meta property="og:image" content="assets/figures/image2.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff9466'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-size='28' font-family='Georgia, serif' fill='%231a120e'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="DexWavelet home">
+        <span class="brand__mark">D</span>
+        <span>DexWavelet</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#in-action">In action</a>
+        <a href="#method">The bands</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="hero__inner">
+        <div>
+          <p class="eyebrow">+ Dexterous embodied policies</p>
+          <h1>DexWavelet</h1>
+          <p class="hero__tagline">Refine the action. Keep the policy.</p>
+          <p class="hero__title">Wavelet-Domain Action Refinement for Dexterous Embodied Policies</p>
+
+          <div class="authors" aria-label="Authors">
+            <span>Changchuan Yang<sup>1,*</sup></span>
+            <span>Haoxuan Xu<sup>2,*</sup></span>
+            <span>Tianfu Li<sup>3</sup></span>
+            <span>Ziyu Jian<sup>4</sup></span>
+            <span>Yunfan Lou<sup>5</sup></span>
+            <span>Yutong Shen<sup>6</sup></span>
+            <span>Yaoyu Yang<sup>1</sup></span>
+            <span>Wenbo Chen<sup>3</sup></span>
+            <span>Guanzhong Tian<sup>1,†</sup></span>
+          </div>
+
+          <div class="cta-row">
+            <a class="button button--primary" href="#in-action">Watch the robot</a>
+            <a class="button button--ghost" href="#resources">Paper</a>
+            <a class="button button--ghost" href="https://github.com/lurenjia384/DexWavelet" target="_blank" rel="noreferrer">Code</a>
+          </div>
+          <p class="hero__note">No additional data or pretraining. +5.0M params · 3% of the action head.</p>
+
+          <div class="affiliations" aria-label="Affiliations">
+            <div><sup>1</sup> Zhejiang University</div>
+            <div><sup>2</sup> The Hong Kong University of Science and Technology</div>
+            <div><sup>3</sup> The Hong Kong University of Science and Technology (Guangzhou)</div>
+            <div><sup>4</sup> Sun Yat-sen University</div>
+            <div><sup>5</sup> National University of Singapore</div>
+            <div><sup>6</sup> Beijing University of Technology</div>
+          </div>
+          <p class="hero__note">* Equal contribution. † Corresponding author.</p>
+        </div>
+
+        <div class="media-stack reveal">
+          <article class="panel">
+            <div class="panel__label">
+              <span>Simulation · same scene</span>
+              <span>Baseline vs DexWavelet</span>
+            </div>
+            <div class="panel__body">
+              <video src="assets/media/sim_compare.mp4" autoplay muted loop playsinline controls poster="assets/figures/image2.png"></video>
+            </div>
+          </article>
+          <div class="mini-grid">
+            <article class="mini-card">
+              <img src="assets/media/poster_t1.jpg" alt="Real-robot setup for cup into box" />
+              <span>01 Cup into box</span>
+            </article>
+            <article class="mini-card">
+              <img src="assets/media/poster_t3.jpg" alt="Real-robot setup for marker insertion" />
+              <span>02 Marker insert</span>
+            </article>
+            <article class="mini-card">
+              <img src="assets/media/poster_t6.jpg" alt="Real-robot setup for bottle handover" />
+              <span>03 Bimanual</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Reported average success rates">
+      <div class="metrics__inner reveal">
+        <div class="metrics__intro">
+          <p class="eyebrow">Measured in action</p>
+          <h2>Frequency-aware refinement that decides the grasp.</h2>
+        </div>
+        <div class="metric">
+          <strong>59.3%</strong>
+          <span>RoboCasa GR1 · 24 tasks · best average</span>
+        </div>
+        <div class="metric">
+          <strong>+11.5</strong>
+          <span>Over matching flow-head baseline</span>
+        </div>
+        <div class="metric">
+          <strong>59.2%</strong>
+          <span>Real robot · six dexterous tasks</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="in-action">
+      <div class="section__inner">
+        <p class="section__kicker">01 / In the real world</p>
+        <h2>Precise arm pose. Then the hand closes.</h2>
+        <p class="section__lead">
+          Dual-arm robot with two 7-DoF arms and two 20-DoF hands (54 joints).
+          One multi-task policy. Six tasks. Success only if every stage is completed.
+        </p>
+
+        <div class="task-tabs" role="tablist" aria-label="Real-robot tasks">
+          <button class="task-tab" type="button" role="tab" data-task-tab="t1" aria-selected="true">
+            <strong>01 Cup into box</strong>
+            Grasp &amp; place · <em>75%</em>
+          </button>
+          <button class="task-tab" type="button" role="tab" data-task-tab="t2" aria-selected="false">
+            <strong>02 Push plate, stack bowl</strong>
+            Push &amp; stack · <em>60%</em>
+          </button>
+          <button class="task-tab" type="button" role="tab" data-task-tab="t3" aria-selected="false">
+            <strong>03 Blue marker into cup</strong>
+            Thin-object insert · <em>65%</em>
+          </button>
+          <button class="task-tab" type="button" role="tab" data-task-tab="t4" aria-selected="false">
+            <strong>04 Store bowl, close cabinet</strong>
+            Articulated · <em>55%</em>
+          </button>
+          <button class="task-tab" type="button" role="tab" data-task-tab="t5" aria-selected="false">
+            <strong>05 Pour candies into bowl</strong>
+            Pouring · <em>50%</em>
+          </button>
+          <button class="task-tab" type="button" role="tab" data-task-tab="t6" aria-selected="false">
+            <strong>06 Bimanual bottle handover</strong>
+            Dual-arm · <em>50%</em>
+          </button>
+        </div>
+
+        <div class="demo-stage reveal">
+          <article class="panel" data-task-panel="t1">
+            <div class="panel__label"><span>Real robot demo</span><span>GIF · looping</span></div>
+            <div class="panel__body"><img src="assets/media/real_t1.gif" data-demo-src="assets/media/real_t1.gif" alt="DexWavelet completing cup into box" /></div>
+            <div class="demo-copy">
+              <h3>Cup into box</h3>
+              <p>Cap and place a cup into a container. Small terminal arm error decides whether the placement clears the rim.</p>
+              <div class="demo-meta">
+                <span class="chip chip--accent">75% success</span>
+                <span class="chip">20 trials</span>
+                <span class="chip">+5 over GR00T-N1.7</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" data-task-panel="t2" hidden>
+            <div class="panel__label"><span>Real robot demo</span><span>GIF · looping</span></div>
+            <div class="panel__body"><img src="assets/media/poster_t2.jpg" data-demo-src="assets/media/real_t2.gif" alt="DexWavelet stacking a bowl onto a plate" loading="lazy" /></div>
+            <div class="demo-copy">
+              <h3>Push plate, stack bowl</h3>
+              <p>Pushing and stacking require a stable final arm pose before the hand commits. DexWavelet recovers that pose in the high band.</p>
+              <div class="demo-meta">
+                <span class="chip chip--accent">60% success</span>
+                <span class="chip">20 trials</span>
+                <span class="chip">+10 over GR00T-N1.7</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" data-task-panel="t3" hidden>
+            <div class="panel__label"><span>Real robot demo</span><span>GIF · looping</span></div>
+            <div class="panel__body"><img src="assets/media/poster_t3.jpg" data-demo-src="assets/media/real_t3.gif" alt="DexWavelet inserting a blue marker into a cup" loading="lazy" /></div>
+            <div class="demo-copy">
+              <h3>Blue marker into cup</h3>
+              <p>Color grounding and thin-object insertion. The grasp window is narrow; arm jitter before contact is fatal.</p>
+              <div class="demo-meta">
+                <span class="chip chip--accent">65% success</span>
+                <span class="chip">20 trials</span>
+                <span class="chip">+10 over GR00T-N1.7</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" data-task-panel="t4" hidden>
+            <div class="panel__label"><span>Real robot demo</span><span>GIF · looping</span></div>
+            <div class="panel__body"><img src="assets/media/poster_t4.jpg" data-demo-src="assets/media/real_t4.gif" alt="DexWavelet storing a bowl into a cabinet" loading="lazy" /></div>
+            <div class="demo-copy">
+              <h3>Store bowl, close cabinet</h3>
+              <p>Store into an articulated cabinet and close it. Multi-stage interaction where coarse trajectory and fine contact both matter.</p>
+              <div class="demo-meta">
+                <span class="chip chip--accent">55% success</span>
+                <span class="chip">20 trials</span>
+                <span class="chip">+5 over GR00T-N1.7</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" data-task-panel="t5" hidden>
+            <div class="panel__label"><span>Real robot demo</span><span>GIF · looping</span></div>
+            <div class="panel__body"><img src="assets/media/poster_t5.jpg" data-demo-src="assets/media/real_t5.gif" alt="DexWavelet pouring candies into a bowl" loading="lazy" /></div>
+            <div class="demo-copy">
+              <h3>Pour candies into bowl</h3>
+              <p>Pouring depends on wrist orientation and a steady arm path. Band-aware refinement cleans the approach without extra pretraining.</p>
+              <div class="demo-meta">
+                <span class="chip chip--accent">50% success</span>
+                <span class="chip">20 trials</span>
+                <span class="chip">+5 over GR00T-N1.7</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" data-task-panel="t6" hidden>
+            <div class="panel__label"><span>Real robot demo</span><span>GIF · looping</span></div>
+            <div class="panel__body"><img src="assets/media/poster_t6.jpg" data-demo-src="assets/media/real_t6.gif" alt="DexWavelet performing a bimanual bottle handover" loading="lazy" /></div>
+            <div class="demo-copy">
+              <h3>Bimanual bottle handover</h3>
+              <p>Two hands, one object. Arm channels are refined while hand timing stays with the base flow head.</p>
+              <div class="demo-meta">
+                <span class="chip chip--accent">50% success</span>
+                <span class="chip">20 trials</span>
+                <span class="chip">+5 over GR00T-N1.7</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="panel demo-copy">
+            <p class="eyebrow">Why these demos</p>
+            <h3>Highest success on every real task</h3>
+            <p>
+              Across 120 real-world trials, DexWavelet averages <strong>59.2%</strong>,
+              +6.7 over GR00T-N1.7 (pretrained on ~20K hours of human video) and
+              +24.2 over the matching StarVLA-GR00T-Qwen3 flow head without either band.
+            </p>
+            <div class="demo-meta">
+              <span class="chip">54 joints commanded</span>
+              <span class="chip">Arm-channel refinement</span>
+              <span class="chip">No extra data</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="real-grid reveal" style="margin-top:2rem">
+          <article class="panel real-card">
+            <div class="real-card__media"><img src="assets/figures/image2.png" alt="Simulation comparison of baseline and DexWavelet" /></div>
+            <div class="real-card__body">
+              <h3>Same scene, different outcome</h3>
+              <p>In simulation, the baseline misses the grasp while DexWavelet reaches a precise arm pose and completes the task.</p>
+            </div>
+          </article>
+          <article class="panel real-card">
+            <div class="real-card__media"><img src="assets/figures/image5.png" alt="Failure analysis of arm timing errors" /></div>
+            <div class="real-card__body">
+              <h3>54% arm timing failures</h3>
+              <p>Of 211 failed rollouts, most occur when the hand closes before the arm reaches a suitable pose.</p>
+            </div>
+          </article>
+          <article class="panel real-card">
+            <div class="real-card__media"><img src="assets/figures/image6.png" alt="Low-band and high-band arm error visualization" /></div>
+            <div class="real-card__body">
+              <h3>Errors split by frequency</h3>
+              <p>Low band: coarse trajectory slightly attenuated. High band: fine motion almost uncorrelated with demos (corr. 0.085).</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="section__inner">
+        <p class="section__kicker">02 / The bands behind the action</p>
+        <h2>Two wavelet modules. One flow head.</h2>
+        <p class="section__lead">
+          DexWavelet keeps StarVLA-GR00T-Qwen3’s backbone and flow head, then refines predicted velocity in the frequency domain.
+          A low-band adapter restores coarse trajectory. A high-band corrector removes misaligned fine motion.
+        </p>
+
+        <div class="method-grid reveal">
+          <div class="feature-list">
+            <article class="feature">
+              <div class="feature__index">01</div>
+              <h3>Low-band adapter</h3>
+              <p>Edits only coarse Haar coefficients so the chunk recovers shape without disturbing fine-scale motion.</p>
+            </article>
+            <article class="feature">
+              <div class="feature__index">02</div>
+              <h3>High-band corrector</h3>
+              <p>Learnable undecimated wavelets produce one detail token per step. Per-scale temporal self-attention lets every token see the whole action chunk.</p>
+            </article>
+            <article class="feature">
+              <div class="feature__index">03</div>
+              <h3>Zero-init, time-gated</h3>
+              <p>Training starts exactly from the base policy. The two bands add 5.0M parameters—about 3% of the action head—and need no extra data.</p>
+            </article>
+          </div>
+
+          <article class="panel figure-frame">
+            <div class="panel__label"><span>Architecture</span><span>Overview</span></div>
+            <img src="assets/figures/fig_main_overview.png" alt="DexWavelet method overview diagram" />
+          </article>
+        </div>
+
+        <div class="compare-stage reveal">
+          <article class="panel figure-frame">
+            <div class="panel__label"><span>High-band corrector</span><span>Token-level detail</span></div>
+            <img src="assets/figures/fig_action_token_detail.png" alt="Token-level high-band corrector diagram" />
+          </article>
+          <details class="abstract-box">
+            <summary>Read the full abstract</summary>
+            <p>
+              Embodied foundation models with flow-matching action heads achieve high success rates with
+              parallel-jaw grippers, but their success rates drop markedly on dexterous hands.
+              Existing methods narrow this gap with more data, hand-specific designs or post-training,
+              all of which are costly. We analyze the failures of a strong flow-matching policy and find
+              that most failures occur when the hand closes before the arm reaches a suitable pose.
+              These arm errors differ across frequency bands. The coarse trajectory in the low-frequency
+              band is slightly attenuated, while the fine motion in the high-frequency band is misaligned
+              with the demonstrations. Based on this analysis, we propose DexWavelet, which takes
+              StarVLA-GR00T-Qwen3 and adds a lightweight wavelet module on its flow head. A low-band
+              adapter restores the coarse trajectory. A high-band corrector removes the misaligned fine
+              motion with a learnable undecimated wavelet and per-band temporal self-attention.
+              DexWavelet requires no additional data or pretraining. On the RoboCasa GR1 tabletop
+              benchmark, it achieves the highest average success rate among the compared methods,
+              including methods that rely on large-scale pretraining or human videos. On six real-world
+              tasks with two 7-DoF arms and two 20-DoF dexterous hands, DexWavelet achieves the highest
+              success rate on every task and surpasses GR00T-N1.7 by 6.7 points on average.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experiments">
+      <div class="section__inner">
+        <p class="section__kicker">03 / Inside the benchmark</p>
+        <h2>State of the art without extra pretraining.</h2>
+        <p class="section__lead">
+          RoboCasa GR1 Tabletop: 24 tasks, one multi-task policy, 50 rollouts per task.
+          DexWavelet reaches 59.3% average—above methods that train on tens of thousands of hours of human and robot data.
+        </p>
+
+        <div class="compare-stage reveal">
+          <div class="table-wrap" role="region" aria-label="RoboCasa GR1 results table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Artic. (6)</th>
+                  <th>Rearr. (18)</th>
+                  <th>Avg. (24)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>StarVLA-FAST-Qwen3</td><td>35.0</td><td>40.3</td><td>39.0</td></tr>
+                <tr><td>StarVLA-GR00T-Qwen3</td><td>50.3</td><td>47.0</td><td>47.8</td></tr>
+                <tr><td>StarVLA-OFT-Qwen3</td><td>43.7</td><td>50.4</td><td>48.8</td></tr>
+                <tr><td>LDA-1B</td><td>56.3</td><td>55.1</td><td>55.4</td></tr>
+                <tr><td>WING</td><td>59.7</td><td>57.0</td><td>57.7</td></tr>
+                <tr><td>RLDX-1</td><td>57.7</td><td>59.0</td><td>58.7</td></tr>
+                <tr class="is-ours"><td>DexWavelet (ours)</td><td>56.0</td><td>60.4</td><td>59.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="panel demo-copy">
+            <p class="eyebrow">What the high band changes</p>
+            <h3>−26% misaligned detail · −29% arm jerk</h3>
+            <p>
+              Probe on 24,572 states: the high band removes high-frequency energy that is not aligned with demos,
+              while keeping the aligned component. Temporal self-attention within each scale is what helps—
+              a per-step MLP on the same bands falls behind.
+            </p>
+            <img src="assets/figures/fig_interp_effect.png" alt="Wavelet band probe and spectra" style="margin-top:1rem;border-radius:12px;border:1px solid var(--line)" />
+          </aside>
+        </div>
+
+        <div class="real-grid reveal">
+          <article class="panel real-card">
+            <div class="real-card__media"><img src="assets/figures/image7.png" alt="Dual-band velocity refinement diagram" /></div>
+            <div class="real-card__body">
+              <h3>Dual-band refinement</h3>
+              <p>Low-band adapter + high-band corrector on top of the existing flow head.</p>
+            </div>
+          </article>
+          <article class="panel real-card">
+            <div class="real-card__media"><img src="assets/figures/image8.png" alt="Token-level high-band corrector" /></div>
+            <div class="real-card__body">
+              <h3>Token-level corrector</h3>
+              <p>Shift-equivariant detail tokens with per-scale temporal attention over the action chunk.</p>
+            </div>
+          </article>
+          <article class="panel real-card">
+            <div class="real-card__media"><img src="assets/figures/fig_interp_mechanism.png" alt="Learned gates and wavelet filters" /></div>
+            <div class="real-card__body">
+              <h3>Mechanism probe</h3>
+              <p>Learned gates, spectra and filters show each band lowering its own error.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resources">
+      <div class="section__inner">
+        <p class="section__kicker">04 / Explore the work</p>
+        <h2>Paper, code, citation.</h2>
+        <p class="section__lead">
+          Read the full method, evaluation protocol and analysis. Code lives in the project repository.
+        </p>
+
+        <div class="resources reveal">
+          <div>
+            <div class="cta-row">
+              <a class="button button--primary" href="https://github.com/lurenjia384/DexWavelet" target="_blank" rel="noreferrer">Open repository</a>
+              <button class="button button--ghost" type="button" id="copy-bibtex">Copy BibTeX</button>
+            </div>
+            <p class="hero__note" style="margin-top:1rem">
+              Paper PDF / arXiv links can be added once the preprint is public. The page already cites the camera-ready title and author list from the manuscript.
+            </p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 0.7rem;font-family:var(--serif);font-size:1.35rem">Citation</h3>
+            <pre class="bibtex" id="bibtex">@article{yang2026dexwavelet,
+  title   = {DexWavelet: Wavelet-Domain Action Refinement
+             for Dexterous Embodied Policies},
+  author  = {Changchuan Yang and Haoxuan Xu and Tianfu Li
+             and Ziyu Jian and Yunfan Lou and Yutong Shen
+             and Yaoyu Yang and Wenbo Chen and Guanzhong Tian},
+  year    = {2026}
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__inner">
+      <div>DexWavelet · Wavelet-domain refinement for dexterous policies.</div>
+      <div>© <span id="year"></span> · <a href="#top">Back to top</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
