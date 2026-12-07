@@ -96,6 +96,31 @@
       </div>
     </section>
 
+    <section class="section abstract-section" id="abstract">
+      <div class="section__inner">
+        <p class="section__kicker">Abstract</p>
+        <h2>Correct the arm, before the hand closes.</h2>
+        <p class="abstract-copy">
+          Embodied foundation models with flow-matching action heads achieve high success rates with
+          parallel-jaw grippers, but their success rates drop markedly on dexterous hands.
+          Existing methods narrow this gap with more data, hand-specific designs or post-training,
+          all of which are costly. We analyze the failures of a strong flow-matching policy and find
+          that most failures occur when the hand closes before the arm reaches a suitable pose.
+          These arm errors differ across frequency bands. The coarse trajectory in the low-frequency
+          band is slightly attenuated, while the fine motion in the high-frequency band is misaligned
+          with the demonstrations. Based on this analysis, we propose DexWavelet, which takes
+          StarVLA-GR00T-Qwen3 and adds a lightweight wavelet module on its flow head. A low-band
+          adapter restores the coarse trajectory. A high-band corrector removes the misaligned fine
+          motion with a learnable undecimated wavelet and per-band temporal self-attention.
+          DexWavelet requires no additional data or pretraining. On the RoboCasa GR1 tabletop
+          benchmark, it achieves the highest average success rate among the compared methods,
+          including methods that rely on large-scale pretraining or human videos. On six real-world
+          tasks with two 7-DoF arms and two 20-DoF dexterous hands, DexWavelet achieves the highest
+          success rate on every task and surpasses GR00T-N1.7 by 6.7 points on average.
+        </p>
+      </div>
+    </section>
+
     <section class="metrics" aria-label="Reported average success rates">
       <div class="metrics__inner reveal">
         <div class="metrics__intro">
@@ -307,38 +332,25 @@
           </article>
         </div>
 
-        <article class="panel figure-frame figure-frame--wide reveal">
-          <div class="panel__label"><span>Architecture</span><span>Overview · click to enlarge</span></div>
-          <img class="zoomable" src="assets/figures/fig_main_overview.png" alt="DexWavelet method overview diagram" />
-        </article>
+      </div>
 
-        <div class="diagram-row reveal">
-          <article class="panel figure-frame figure-frame--portrait">
-            <div class="panel__label"><span>High-band corrector</span><span>Token-level detail · click to enlarge</span></div>
-            <img class="zoomable" src="assets/figures/fig_action_token_detail.png" alt="Token-level high-band corrector diagram" />
-          </article>
-          <details class="abstract-box">
-            <summary>Read the full abstract</summary>
-            <p>
-              Embodied foundation models with flow-matching action heads achieve high success rates with
-              parallel-jaw grippers, but their success rates drop markedly on dexterous hands.
-              Existing methods narrow this gap with more data, hand-specific designs or post-training,
-              all of which are costly. We analyze the failures of a strong flow-matching policy and find
-              that most failures occur when the hand closes before the arm reaches a suitable pose.
-              These arm errors differ across frequency bands. The coarse trajectory in the low-frequency
-              band is slightly attenuated, while the fine motion in the high-frequency band is misaligned
-              with the demonstrations. Based on this analysis, we propose DexWavelet, which takes
-              StarVLA-GR00T-Qwen3 and adds a lightweight wavelet module on its flow head. A low-band
-              adapter restores the coarse trajectory. A high-band corrector removes the misaligned fine
-              motion with a learnable undecimated wavelet and per-band temporal self-attention.
-              DexWavelet requires no additional data or pretraining. On the RoboCasa GR1 tabletop
-              benchmark, it achieves the highest average success rate among the compared methods,
-              including methods that rely on large-scale pretraining or human videos. On six real-world
-              tasks with two 7-DoF arms and two 20-DoF dexterous hands, DexWavelet achieves the highest
-              success rate on every task and surpasses GR00T-N1.7 by 6.7 points on average.
-            </p>
-          </details>
+      <div class="linked-figures reveal">
+        <figure class="linked-figures__item">
+          <figcaption><span>1</span> Architecture overview</figcaption>
+          <img class="zoomable" src="assets/figures/fig_main_overview.png" alt="DexWavelet method overview diagram" />
+        </figure>
+        <div class="link-cue" aria-hidden="true">
+          <svg viewBox="0 0 72 28" width="72" height="28">
+            <path d="M2 14 H58" />
+            <path d="M48 6 L64 14 L48 22" />
+          </svg>
+          <p>High-band corrector <em>C</em></p>
         </div>
+        <figure class="linked-figures__item">
+          <figcaption><span>2</span> Token-level detail of <em>C</em></figcaption>
+          <img class="zoomable" src="assets/figures/fig_action_token_detail.png" alt="Token-level high-band corrector diagram" />
+        </figure>
+        <p class="linked-figures__note">The orange module in the overview is the same corrector drawn on the right. Click either figure to enlarge.</p>
       </div>
     </section>
 
@@ -386,28 +398,19 @@
           </aside>
         </div>
 
-        <div class="real-grid reveal">
-          <article class="panel real-card">
-            <div class="real-card__media"><img src="assets/figures/image7.png" alt="Dual-band velocity refinement diagram" /></div>
-            <div class="real-card__body">
-              <h3>Dual-band refinement</h3>
-              <p>Low-band adapter + high-band corrector on top of the existing flow head.</p>
-            </div>
-          </article>
-          <article class="panel real-card">
-            <div class="real-card__media"><img src="assets/figures/image8.png" alt="Token-level high-band corrector" /></div>
-            <div class="real-card__body">
-              <h3>Token-level corrector</h3>
-              <p>Shift-equivariant detail tokens with per-scale temporal attention over the action chunk.</p>
-            </div>
-          </article>
-          <article class="panel real-card">
-            <div class="real-card__media"><img src="assets/figures/fig_interp_mechanism.png" alt="Learned gates and wavelet filters" /></div>
-            <div class="real-card__body">
-              <h3>Mechanism probe</h3>
-              <p>Learned gates, spectra and filters show each band lowering its own error.</p>
-            </div>
-          </article>
+        <div class="paper-figures reveal">
+          <figure>
+            <img src="assets/figures/image7.png" alt="Dual-band velocity refinement diagram" />
+            <figcaption><strong>Dual-band refinement.</strong> Low-band adapter and high-band corrector sit on top of the existing flow head.</figcaption>
+          </figure>
+          <figure class="paper-figures__portrait">
+            <img src="assets/figures/image8.png" alt="Token-level high-band corrector" />
+            <figcaption><strong>Token-level corrector.</strong> Shift-equivariant detail tokens with per-scale temporal attention over the action chunk.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/figures/fig_interp_mechanism.png" alt="Learned gates and wavelet filters" />
+            <figcaption><strong>Mechanism probe.</strong> Learned gates, spectra and filters show each band lowering its own error.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
