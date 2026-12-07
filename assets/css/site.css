@@ -511,6 +511,35 @@ button,
   gap: 0.85rem;
 }
 
+.feature-list--row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.8rem;
+}
+
+.figure-frame--wide {
+  margin-top: 1rem;
+}
+
+.figure-frame--wide img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.diagram-row {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+  gap: 1rem;
+}
+
+.figure-frame--portrait img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
 .feature {
   padding: 1.05rem 1.1rem;
   border: 1px solid var(--line);
@@ -562,7 +591,34 @@ button,
 .figure-frame img {
   width: 100%;
   height: auto;
-  background: #0a0d0b;
+  background: #fff;
+}
+
+.zoomable {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: rgba(8, 10, 9, 0.88);
+}
+
+.lightbox img {
+  max-width: min(1400px, 96vw);
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.lightbox[hidden] {
+  display: none;
 }
 
 .compare-stage {
@@ -665,8 +721,10 @@ tr.is-ours td {
   .demo-stage,
   .method-grid,
   .compare-stage,
+  .diagram-row,
   .resources,
-  .affiliations {
+  .affiliations,
+  .feature-list--row {
     grid-template-columns: 1fr;
   }
 

@@ -289,35 +289,33 @@
           A low-band adapter restores coarse trajectory. A high-band corrector removes misaligned fine motion.
         </p>
 
-        <div class="method-grid reveal">
-          <div class="feature-list">
-            <article class="feature">
-              <div class="feature__index">01</div>
-              <h3>Low-band adapter</h3>
-              <p>Edits only coarse Haar coefficients so the chunk recovers shape without disturbing fine-scale motion.</p>
-            </article>
-            <article class="feature">
-              <div class="feature__index">02</div>
-              <h3>High-band corrector</h3>
-              <p>Learnable undecimated wavelets produce one detail token per step. Per-scale temporal self-attention lets every token see the whole action chunk.</p>
-            </article>
-            <article class="feature">
-              <div class="feature__index">03</div>
-              <h3>Zero-init, time-gated</h3>
-              <p>Training starts exactly from the base policy. The two bands add 5.0M parameters—about 3% of the action head—and need no extra data.</p>
-            </article>
-          </div>
-
-          <article class="panel figure-frame">
-            <div class="panel__label"><span>Architecture</span><span>Overview</span></div>
-            <img src="assets/figures/fig_main_overview.png" alt="DexWavelet method overview diagram" />
+        <div class="feature-list feature-list--row reveal">
+          <article class="feature">
+            <div class="feature__index">01</div>
+            <h3>Low-band adapter</h3>
+            <p>Edits only coarse Haar coefficients so the chunk recovers shape without disturbing fine-scale motion.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__index">02</div>
+            <h3>High-band corrector</h3>
+            <p>Learnable undecimated wavelets produce one detail token per step. Per-scale temporal self-attention lets every token see the whole action chunk.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__index">03</div>
+            <h3>Zero-init, time-gated</h3>
+            <p>Training starts exactly from the base policy. The two bands add 5.0M parameters—about 3% of the action head—and need no extra data.</p>
           </article>
         </div>
 
-        <div class="compare-stage reveal">
-          <article class="panel figure-frame">
-            <div class="panel__label"><span>High-band corrector</span><span>Token-level detail</span></div>
-            <img src="assets/figures/fig_action_token_detail.png" alt="Token-level high-band corrector diagram" />
+        <article class="panel figure-frame figure-frame--wide reveal">
+          <div class="panel__label"><span>Architecture</span><span>Overview · click to enlarge</span></div>
+          <img class="zoomable" src="assets/figures/fig_main_overview.png" alt="DexWavelet method overview diagram" />
+        </article>
+
+        <div class="diagram-row reveal">
+          <article class="panel figure-frame figure-frame--portrait">
+            <div class="panel__label"><span>High-band corrector</span><span>Token-level detail · click to enlarge</span></div>
+            <img class="zoomable" src="assets/figures/fig_action_token_detail.png" alt="Token-level high-band corrector diagram" />
           </article>
           <details class="abstract-box">
             <summary>Read the full abstract</summary>
