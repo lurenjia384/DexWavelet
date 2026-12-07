@@ -630,11 +630,6 @@ button,
   border: 1px solid var(--line);
 }
 
-.paper-figures__portrait {
-  width: min(100%, 460px);
-  margin-inline: auto;
-}
-
 .paper-figures figcaption {
   margin-top: 0.55rem;
   color: var(--muted);
