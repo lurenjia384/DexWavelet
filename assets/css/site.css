@@ -539,17 +539,21 @@ button,
 }
 
 .linked-figures {
-  width: min(1760px, calc(100% - 2.4rem));
-  margin: 1.6rem auto 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.6rem 0 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.62fr) 5.4rem minmax(0, 1fr);
-  gap: 0.4rem 0.5rem;
+  grid-template-columns: minmax(0, 1.55fr) 4.6rem minmax(0, 1fr);
+  gap: 0.55rem 0.45rem;
   align-items: center;
+  box-sizing: border-box;
 }
 
 .linked-figures__item {
   margin: 0;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .linked-figures__item figcaption {
