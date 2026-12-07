@@ -534,6 +534,11 @@ button,
   gap: 1rem;
 }
 
+.figure-frame--portrait {
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+
 .figure-frame--portrait img {
   width: 100%;
   height: auto;
