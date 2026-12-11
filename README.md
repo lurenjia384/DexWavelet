@@ -37,19 +37,6 @@ Planned release checklist (after acceptance):
 - [ ] License file and contribution guidelines
 - [ ] Move or separate the project-page static site from the code package layout
 
-## Planned repository layout (after release)
-
-```text
-DexWavelet/
-├── README.md
-├── configs/          # training & eval configs
-├── dexwavelet/       # low-band adapter + high-band corrector
-├── scripts/          # train / eval / demo entrypoints
-├── third_party/      # StarVLA / backbone hooks (as needed)
-└── docs/             # setup, real-robot notes
-```
-
-Exact paths may change when the code is cleaned for release.
 
 ## Method
 
