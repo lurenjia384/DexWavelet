@@ -4,6 +4,12 @@
 
 Lightweight wavelet modules on a flow-matching VLA action head: a low-band adapter restores the coarse arm trajectory, and a high-band corrector removes misaligned fine motion—without extra data or pretraining.
 
+<p align="center">
+  <img src="assets/figures/fig1_teaser.png" alt="DexWavelet teaser: arm errors across frequency bands and dual-band refinement" width="720" />
+</p>
+
+<p align="center"><em>Figure 1. Why flow-matching policies fail at dexterous manipulation, and how DexWavelet fixes it.</em></p>
+
 | Resource | Link |
 | --- | --- |
 | Paper (arXiv) | https://arxiv.org/abs/2612.10186 |
@@ -51,6 +57,12 @@ Exact paths may change when the code is cleaned for release.
 - **Low band:** Haar approximation adapter for coarse trajectory  
 - **High band:** learnable undecimated wavelet + per-scale temporal self-attention  
 - **Cost:** ~5.0M params (~3% of the action head), no extra pretraining data  
+
+<p align="center">
+  <img src="assets/figures/fig_main_overview.png" alt="DexWavelet method overview" width="900" />
+</p>
+
+<p align="center"><em>Overview of DexWavelet: dual-band velocity refinement on a flow-matching VLA.</em></p>
 
 ## Citation
 
