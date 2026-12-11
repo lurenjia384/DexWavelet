@@ -475,14 +475,18 @@ button,
 }
 
 .real-card__media {
-  background: #e8ebe8;
+  padding: 0.7rem 0.7rem 0;
+  background: #fff;
 }
 
 .real-card__media img {
   width: 100%;
   height: auto;
+  display: block;
   object-fit: contain;
+  object-position: center;
   background: #fff;
+  border-radius: 10px;
 }
 
 .real-card__body {
