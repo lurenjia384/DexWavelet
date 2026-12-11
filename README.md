@@ -2,7 +2,8 @@
 
 **Wavelet-Domain Action Refinement for Dexterous Embodied Policies**
 
-Project page for DexWavelet (GitHub Pages).
+- Paper: https://arxiv.org/abs/2612.10186
+- Project page: https://lurenjia384.github.io/DexWavelet/
 
 ## Local preview
 
