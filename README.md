@@ -51,7 +51,7 @@ DexWavelet/
 
 Exact paths may change when the code is cleaned for release.
 
-## Method (short)
+## Method
 
 - **Base policy:** StarVLA-GR00T-Qwen3 flow-matching action head  
 - **Low band:** Haar approximation adapter for coarse trajectory  
